@@ -1,0 +1,13 @@
+<Application x:Class="FarmPlus24.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        <SolidColorBrush x:Key="PharmacyGreen" Color="#16845B" />
+        <SolidColorBrush x:Key="PharmacyInk" Color="#17352B" />
+        <SolidColorBrush x:Key="PharmacyBg" Color="#F3F7F4" />
+        <SolidColorBrush x:Key="GameBg" Color="#11151F" />
+        <SolidColorBrush x:Key="GamePanel" Color="#1B2230" />
+        <SolidColorBrush x:Key="GameAccent" Color="#8A6CFF" />
+    </Application.Resources>
+</Application>

@@ -1,0 +1,43 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+
+actor "Покупатель" as Buyer
+actor "Фармацевт" as Pharmacist
+actor "Администратор" as Admin
+
+rectangle "Аптечный терминал «Фарм-Плюс 24»" {
+  usecase "UC-01\nРегистрация / вход" as UC01
+  usecase "UC-02\nПоиск и просмотр карточки" as UC02
+  usecase "UC-03\nРезервирование" as UC03
+  usecase "UC-04\nПроверка остатка" as UC04
+  usecase "UC-05\nОбработка резервов" as UC05
+  usecase "UC-06\nОткрытие аптечки" as UC06
+  usecase "UC-07\nСписание Фарма Коинов" as UC07
+  usecase "UC-08\nИнвентарь / продажа" as UC08
+  usecase "UC-09\nАпгрейд предметов" as UC09
+  usecase "UC-10\nПоиск по игровым тегам" as UC10
+  usecase "UC-11\nНачисление достижения" as UC11
+  usecase "UC-12\nАдминистрирование системы" as UC12
+}
+
+Buyer --> UC01
+Buyer --> UC02
+Buyer --> UC03
+Buyer --> UC06
+Buyer --> UC08
+Buyer --> UC09
+Buyer --> UC10
+Pharmacist --> UC01
+Pharmacist --> UC05
+Admin --> UC01
+Admin --> UC05
+Admin --> UC12
+
+UC03 .> UC04 : <<include>>
+UC06 .> UC07 : <<include>>
+UC10 .> UC02 : <<extend>>
+UC11 .> UC06 : <<extend>>
+
+@enduml

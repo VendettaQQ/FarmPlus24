@@ -1,0 +1,15 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# .NET build output
+bin/
+obj/
+**/bin/
+**/obj/
+
+# Temporary and generated files
+*.tmp
+*.log
+publish/

@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>FarmPlus24</RootNamespace>
+    <AssemblyName>FarmPlus24</AssemblyName>
+    <ApplicationIcon>Assets\FarmPlus24.ico</ApplicationIcon>
+    <PublishSingleFile>true</PublishSingleFile>
+    <SelfContained>true</SelfContained>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Content\**\*.txt" />
+    <Resource Include="Assets\FarmPlus24.ico" />
+    <Content Include="..\..\assets\**\*.png" Link="assets\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\assets\data\farmplus-data.json" Link="assets\data\farmplus-data.json" CopyToOutputDirectory="PreserveNewest" Condition="Exists('..\..\assets\data\farmplus-data.json')" />
+  </ItemGroup>
+</Project>

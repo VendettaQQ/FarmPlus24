@@ -1,0 +1,100 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+class MainWindow {
+  - currentUser: UserAccount
+  - gameMode: bool
+  + ShowCatalog(): void
+  + ShowCases(): void
+  + ShowCaseDetail(): void
+  + ShowUpgrader(): void
+  + ShowAdmin(): void
+}
+
+class AppStore {
+  - filePath: string
+  - imagesDirectory: string
+  - settings: AppSettings
+  + Load(): void
+  + Save(): void
+  + Authenticate(login, password): UserAccount
+  + Register(login, displayName, password): UserAccount
+}
+
+class UserAccount {
+  + Id: string
+  + Username: string
+  + Role: UserRole
+  + FarmCoins: int
+  + TotalCaseOpens: int
+}
+
+class Product {
+  + Id: string
+  + Name: string
+  + Category: string
+  + Description: string
+  + GameValue: decimal
+  + Stock: int
+  + Rarity: Rarity
+  + IsFictional: bool
+  + IsVisible: bool
+  + ImagePath: string
+}
+
+class CaseDefinition {
+  + Id: string
+  + Name: string
+  + Price: int
+  + ImagePath: string
+  + IsActive: bool
+  + Rewards: List<CaseReward>
+}
+
+class InventoryItem {
+  + UserId: string
+  + ProductId: string
+  + Quantity: int
+}
+
+class Reservation {
+  + Id: string
+  + UserId: string
+  + ProductId: string
+  + ExpiresAtUtc: DateTime
+  + Status: string
+}
+
+class GameService {
+  + OpenCase(userId, caseId, amount): CaseOpenResult
+  + TryUpgrade(userId, itemIds, targetId): UpgradeResult
+  + SellAllOfSelected(userId, itemIds): int
+}
+
+class ReservationService {
+  + Create(userId, productId, duration): Reservation
+  + Cancel(userId, reservationId): bool
+  + Complete(reservationId): bool
+}
+
+class ImageAssetService {
+  + Import(sourcePath, group): string
+}
+
+MainWindow --> AppStore
+MainWindow --> GameService
+MainWindow --> ReservationService
+MainWindow --> ImageAssetService
+AppStore "1" o-- "*" UserAccount
+AppStore "1" o-- "*" Product
+AppStore "1" o-- "*" CaseDefinition
+AppStore "1" o-- "*" Reservation
+AppStore "1" o-- "*" InventoryItem
+GameService --> AppStore
+ReservationService --> AppStore
+ImageAssetService --> AppStore
+CaseDefinition "1" o-- "*" Product : награды
+InventoryItem --> Product
+Reservation --> UserAccount
+Reservation --> Product
+@enduml
